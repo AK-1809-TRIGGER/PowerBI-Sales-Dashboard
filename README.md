@@ -1,5 +1,7 @@
 # Retail Sales & Profit Dashboard | Power BI
 
+**[Open live Streamlit demo](https://abhi-sales-dashboard.streamlit.app/)** · Explore an interactive sales dashboard on fictional transactions.
+
 An interactive, single-page reporting portfolio project using a Superstore-labelled sales model to review revenue, profit, order-date activity and product performance.
 
 **Stack:** Power BI Desktop · Business intelligence · Data visualisation · DAX measure references
@@ -17,7 +19,7 @@ python -m pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-For a free Streamlit Community Cloud deployment, select this repository, branch `main`, entry point `streamlit_app.py`, and Python 3.12. No secrets or paid services are required. Online availability is not established by this local setup.
+For a free Streamlit Community Cloud deployment, select this repository, branch `main`, entry point `streamlit_app.py`, and Python 3.12. No secrets or paid services are required.
 
 Test the interactive demo locally (including its filter or booking workflow):
 
