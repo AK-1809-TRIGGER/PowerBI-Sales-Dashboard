@@ -6,6 +6,25 @@ An interactive, single-page reporting portfolio project using a Superstore-label
 
 [Open the Power BI report](project1_powerbi.pbix) · [Reproducible report audit](REPORT_AUDIT.md)
 
+## Interactive Streamlit learning demo
+
+A separate Streamlit companion demonstrates sales, profit, margin, filtered category summaries and chronological date charts on **720 fictional generated transactions**. It is not the original Superstore-labelled report or its measured values. No records from the PBIX are used.
+
+Local setup (Python 3.12, as tested):
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+For a free Streamlit Community Cloud deployment, select this repository, branch `main`, entry point `streamlit_app.py`, and Python 3.12. No secrets or paid services are required. Online availability is not established by this local setup.
+
+Test the interactive demo locally (including its filter or booking workflow):
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## Business objective
 
 Provide a retail analyst with a compact overview of sales scale, total profit and quantity, plus the category and sub-category breakdowns needed to identify where to investigate profitability.
