@@ -60,6 +60,20 @@ with st.container(border=True):
 st.warning("Synthetic data only. This is an independent illustration, not the original Superstore-labelled dataset or its report values. All orders, prices and costs are fictional; amounts use demo units.")
 
 with st.container(border=True):
+    st.subheader("Real-world problem & solution")
+    problem, solution = st.columns(2, gap="medium")
+    with problem:
+        st.markdown("**Problem · Sales is not profit**")
+        st.markdown("Manual summaries can hide low-margin products and mix up month order. The original Power BI report has no dedicated slicers and its saved date chart is sorted by sales, not by date.")
+    with solution:
+        st.markdown("**Solution · Make reporting decision-ready**")
+        st.markdown("The separate companion adds category and month filters, sales vs. profit and weighted margin, chronological trends, and exportable summaries. A local-only CSV tool separately validates input and computes exact cents-based aggregates.")
+    st.markdown("**Business use:** Identify low-margin categories for pricing or cost review, monitor monthly performance, and share a filtered report with managers.")
+    st.success("Verified example (full fictional sample, not current filters): Technology has the highest sales (114,890 demo units), but its margin is 13.70%, below Office Supplies at 15.48%. High sales alone can miss a profitability problem.")
+    st.markdown(f"**Explore the actual artifacts:** [Power BI PBIX]({REPO}/blob/main/project1_powerbi.pbix) · [Report metadata audit]({REPO}/blob/main/REPORT_AUDIT.md) · [Streamlit source]({REPO}/blob/main/streamlit_app.py) · [Local CSV KPI tool]({REPO}/blob/main/sales_kpi.py)")
+    st.caption("The browser companion corrects those reporting patterns on fictional data; the original PBIX is preserved unchanged. Its source, DAX and refresh behavior have not been verified.")
+
+with st.container(border=True):
     st.subheader("Validation & performance")
     st.caption("Reproducible engineering evidence — distinct from the interactive sample")
     p1, p2, p3 = st.columns(3, gap="medium")

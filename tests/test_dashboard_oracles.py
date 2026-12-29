@@ -37,6 +37,20 @@ class DashboardOracleTests(unittest.TestCase):
         self.assertIn("26 automated tests passed", benchmark)
         self.assertIn("32,768 filter combinations verified", benchmark)
         self.assertIn("LOCAL_DATA_GUIDE.md", benchmark)
+        self.assertIn("Real-world problem & solution", [x.value for x in self.app.subheader])
+        self.assertIn("Sales is not profit", benchmark)
+        self.assertIn("Make reporting decision-ready", benchmark)
+        self.assertIn("Business use:", benchmark)
+        self.assertIn("/blob/main/project1_powerbi.pbix", benchmark)
+        self.assertIn("/blob/main/REPORT_AUDIT.md", benchmark)
+        self.assertIn("/blob/main/streamlit_app.py", benchmark)
+        self.assertIn("/blob/main/sales_kpi.py", benchmark)
+        self.assertIn("highest sales (114,890 demo units)", self.app.success[0].value)
+        detail = self.app.dataframe[0].value
+        self.assertEqual(int(detail.loc["Technology", "Sales"]), 114890)
+        self.assertEqual(detail.loc["Technology", "Profit margin (%)"], 13.70)
+        self.assertEqual(detail.loc["Office Supplies", "Profit margin (%)"], 15.48)
+        self.assertTrue(any("original PBIX is preserved unchanged" in c.value for c in self.app.caption))
         self.assertTrue(any("not public Streamlit latency" in c.value for c in self.app.caption))
 
     def test_technology(self):

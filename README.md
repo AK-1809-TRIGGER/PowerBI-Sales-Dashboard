@@ -8,6 +8,22 @@ A retail reporting portfolio project that turns transactions into an interactive
 
 > The live sample contains **720 generated fictional transactions across three product categories and twelve months**. It does not use the original report data or represent an actual retailer.
 
+## Real-world problem → solution
+
+| **Problem** | **Solution demonstrated in this portfolio** |
+| --- | --- |
+| Manual sales summaries often conceal low-margin products; high revenue can still produce weak profit. | Compare sales, profit, quantity and **weighted profit margin** by product category and subcategory. |
+| The original PBIX saved date chart is sorted by sales rather than date; no dedicated slicers are present. | The separate Streamlit companion uses chronological monthly trends (including zero-matching selected months) and interactive category/month filters. |
+| Preparing a consistent filtered summary for business reviews can be repetitive, and malformed source rows can undermine totals. | Export the current category summary as CSV. The separate local-only CSV KPI pipeline validates input and computes aggregate results using integer cents. |
+
+**Business use case:** A retail analyst can flag low-margin categories for pricing, discount or cost investigation, compare monthly performance and share the filtered category summary with managers.
+
+**Verified example — full fictional sample:** Technology has the highest sales (114,890 demo units), but its weighted margin is 13.70%, below Office Supplies at 15.48% (102,723 sales). This illustrates why sales alone is an incomplete profitability signal; it is not a real retailer outcome.
+
+**Inspect the artifacts:** [Power BI PBIX file](project1_powerbi.pbix) · [Metadata audit](REPORT_AUDIT.md) · [Streamlit source](streamlit_app.py) · [Local KPI validation tool](sales_kpi.py)
+
+The original PBIX is unchanged. The synthetic companion addresses the reporting patterns separately, not by repairing or refreshing the original report. This is a learning build with AI-assisted maintenance; no real company deployment or savings are claimed.
+
 ## What the dashboard demonstrates
 
 | Capability | What a reviewer can explore |
