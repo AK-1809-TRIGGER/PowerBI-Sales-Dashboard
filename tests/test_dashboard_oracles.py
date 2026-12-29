@@ -30,6 +30,14 @@ class DashboardOracleTests(unittest.TestCase):
     def test_initial_exact_kpis_and_provenance(self):
         self.expect(720, BASE)
         self.assertIn("Synthetic data only", self.app.warning[0].value)
+        benchmark = "\n".join(x.value for x in self.app.markdown)
+        self.assertIn("100,000", benchmark)
+        self.assertIn("1.218 s", benchmark)
+        self.assertIn("21,280 KiB", benchmark)
+        self.assertIn("26 automated tests passed", benchmark)
+        self.assertIn("32,768 filter combinations verified", benchmark)
+        self.assertIn("LOCAL_DATA_GUIDE.md", benchmark)
+        self.assertTrue(any("not public Streamlit latency" in c.value for c in self.app.caption))
 
     def test_technology(self):
         self.select(cats=["Technology"])

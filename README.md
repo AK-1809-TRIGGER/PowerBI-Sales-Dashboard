@@ -1,89 +1,114 @@
-# Retail Sales & Profit Dashboard | Power BI
+# Retail Sales & Profit Dashboard
 
-**[Open live Streamlit demo](https://abhi-sales-dashboard.streamlit.app/)** · Explore an interactive sales dashboard on fictional transactions.
+**Retail intelligence • Power BI • pandas • Streamlit**
 
-An interactive, single-page reporting portfolio project using a Superstore-labelled sales model to review revenue, profit, order-date activity and product performance.
+A retail reporting portfolio project that turns transactions into an interactive KPI overview, product breakdowns and monthly trends. The browser demo is a safe, reproducible synthetic-data companion to the separately preserved Power BI report.
 
-**Stack:** Power BI Desktop · Business intelligence · Data visualisation · DAX measure references
+**[Open the live dashboard →](https://abhi-sales-dashboard.streamlit.app/)** · [Power BI report](project1_powerbi.pbix) · [Validation and benchmark](LOCAL_DATA_GUIDE.md) · [Report metadata audit](REPORT_AUDIT.md)
 
-[Open the Power BI report](project1_powerbi.pbix) · [Reproducible report audit](REPORT_AUDIT.md)
+> The live sample contains **720 generated fictional transactions across three product categories and twelve months**. It does not use the original report data or represent an actual retailer.
 
-**[Local CSV KPI pipeline and benchmark](LOCAL_DATA_GUIDE.md)** · Validate authorized local retail records and create cents-accurate aggregate reports without uploading source data.
+## What the dashboard demonstrates
 
-## Interactive Streamlit learning demo
+| Capability | What a reviewer can explore |
+| --- | --- |
+| KPI cards | Aggregate sales, profit, quantity and weighted profit margin |
+| Interactive filters | Category and month selections with immediate recalculation and an explicit empty state |
+| Product performance | Sales by category and profit by subcategory |
+| Historical trend | Monthly sales on a chronological axis, including selected months with zero matching rows |
+| Data export | Download the currently filtered category-level CSV summary |
 
-A separate Streamlit companion demonstrates sales, profit, margin, filtered category summaries and chronological date charts on **720 fictional generated transactions**. It is not the original Superstore-labelled report or its measured values. No records from the PBIX are used.
+The dashboard's fixed-seed input makes the same selection reproducible across sessions. Profit equals sales minus cost; weighted profit margin is aggregate profit divided by aggregate sales, not an average of row margins.
 
-Local setup (Python 3.12, as tested):
+## Verified results
+
+| Evidence | Recorded result |
+| --- | --- |
+| Automated test suite | **26 tests passed** — UI/filter regression and local CSV validation |
+| Independent calculation audit | **32,768 category/month subset combinations passed** (8 possible category subsets × 4,096 month subsets, including empty selections) |
+| Local stress fixture | **100,000 generated rows**, 6,214,562-byte CSV |
+| Local processing time | **1.218 s** median, three fresh Python 3.12 processes |
+| Peak process memory | **21,280 KiB** median peak RSS on Linux |
+| Calculation integrity | Exact independent integer-cents oracle agreement on all three local runs |
+
+The local stress test exercises the separate `sales_kpi.py` command-line pipeline, not the public dashboard. File generation is excluded from timing. These are measured local synthetic results, not hosted-app response times, customer savings, or a guarantee for other hardware and datasets.
+
+**[Read methodology, expected totals and reproducibility details](LOCAL_DATA_GUIDE.md)**.
+
+## Architecture
+
+```text
+Streamlit browser demo                 Local-only CSV validation tool
+fixed-seed synthetic transactions      authorized UTF-8 CSV
+       │                                      │
+       ▼                                      ▼
+pandas filter + aggregate              schema, type and unique-ID checks
+       │                                      │
+       ▼                                      ▼
+KPI cards / charts / CSV               integer-cents aggregate JSON
+```
+
+The two entry points are independent. The public demo intentionally has no upload control, credentials, or external API calls. The local tool supports an explicit input contract, rejects invalid records instead of silently dropping them, and emits only aggregate output. It is not a hosting service.
+
+## Quickstart
+
+Python 3.12, as tested:
 
 ```bash
 python -m pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-For a free Streamlit Community Cloud deployment, select this repository, branch `main`, entry point `streamlit_app.py`, and Python 3.12. No secrets or paid services are required.
-
-Test the interactive demo locally (including its filter or booking workflow):
+Run the local CSV example, reproduce the synthetic stress benchmark and execute regression tests:
 
 ```bash
+python sales_kpi.py examples/sample_orders.csv
+python -m benchmarks.benchmark_local
 python -m unittest discover -s tests -v
 ```
 
-## Business objective
+For Streamlit Community Cloud, use branch `main`, entry point `streamlit_app.py`, Python 3.12 and the committed theme configuration. No secrets or paid services are required.
 
-Provide a retail analyst with a compact overview of sales scale, total profit and quantity, plus the category and sub-category breakdowns needed to identify where to investigate profitability.
+## Original Power BI report
 
-## Dashboard preview
+The separately committed single-page Superstore-labelled PBIX contains seven visual objects: three KPI cards, three charts and a heading. The report metadata references a measure named `Total Sales`. It is unchanged and not the source for the browser demo.
 
-![Sales and profit dashboard with three KPI cards, sales by category and date, and profit by sub-category](https://github.com/user-attachments/assets/5130f230-2f1d-4d02-898a-9625998156c8)
+![Original Power BI report showing sales, profit and quantity KPI cards, sales by category and date, and profit by subcategory](https://github.com/user-attachments/assets/5130f230-2f1d-4d02-898a-9625998156c8)
 
-The original saved screenshot shows **2.30M total sales**, **286.40K profit** and **38K quantity**. These are rounded display values in the captured report state, not newly calculated measurements. The source dataset and its currency are not included separately in this repository.
+The saved screenshot displays **2.30M sales**, **286.40K profit** and **38K quantity**. These are rounded values in the captured report state, not independently recomputed metrics. Its source dataset and currency are not supplied separately.
 
-## What the report contains
+### Business questions
 
-The committed report definition has one page and seven visual objects: three KPI cards, three charts and a heading.
+- Do the categories with high sales also have strong profit margins?
+- Which product groups need further cost, discounts or returns investigation? The original screenshot shows negative aggregate profit for Tables and Bookcases.
+- Does sorting the original date chart chronologically change the interpretation of sales activity? The saved chart is sorted by total sales, so it needs correction before using it for trend analysis.
 
-| Visual | Questions it helps answer |
-| --- | --- |
-| Total Sales, Profit and Quantity cards | What is the current aggregate reporting scale? |
-| Sales by Category | Which product categories account for more sales? |
-| Total Sales by Order Date | How are reported sales values distributed across dates? |
-| Profit by Sub-Category | Which sub-categories show stronger or weaker profit? |
+### How to review the PBIX
 
-### Example business questions
+1. Download [the original report](project1_powerbi.pbix) and open it in Power BI Desktop.
+2. Verify DAX measures and filter context; re-sort the Order Date chart by date ascending.
+3. Validate underlying data and supply the authorized original source if refresh is needed. Report filtering and visual cross-selection require Desktop validation; the original report has no dedicated slicers.
+4. Optional: inspect report layout metadata without opening or extracting source data:
 
-- The screenshot shows Technology above Furniture and Office Supplies in sales. Would the order change if comparing profit margin rather than total sales?
-- Tables and Bookcases display negative aggregate profit. Investigate discounting, cost structure and returns before making changes.
-- The saved date chart is sorted by total sales rather than strictly ascending order date. It must be sorted chronologically before drawing conclusions about seasonality or a time trend.
+```bash
+python tools/inspect_report.py project1_powerbi.pbix
+```
 
-## Approach
-
-- Use the saved Superstore model's sales, profit, quantity, category, sub-category and order-date fields.
-- Present aggregates via cards and charts; the report definition references a measure named `Total Sales`.
-- Inspect chart bindings and sorting in the PBIX metadata to understand what is plotted.
-
-The actual DAX formula, source provenance, transformation steps and independent data-quality checks are not available in the static metadata audit. The current definition includes no dedicated slicer visuals; report-level filtering and visual cross-selection behaviour should be tested in Power BI Desktop.
-
-## How to review
-
-1. Download [`project1_powerbi.pbix`](project1_powerbi.pbix) and open it in Power BI Desktop.
-2. Review the KPI cards and underlying measure definitions; verify the filter context.
-3. Re-sort the Order Date chart ascending before using it for trend analysis. Validate profit totals and source data before making business decisions.
-4. If refresh is required, supply the original source and update the local data-source path.
-5. Optional: generate a read-only layout inventory without Power BI or access to embedded data rows:
-
-   ```bash
-   python tools/inspect_report.py project1_powerbi.pbix
-   ```
-
-## Files and validation
+## Project files
 
 | File | Purpose |
 | --- | --- |
-| [`project1_powerbi.pbix`](project1_powerbi.pbix) | Original interactive report; unchanged |
-| [`REPORT_AUDIT.md`](REPORT_AUDIT.md) | Generated page, visual and projected-field inventory |
-| [`tools/inspect_report.py`](tools/inspect_report.py) | Standard-library Python report-layout inspector |
+| [`streamlit_app.py`](streamlit_app.py) | Deterministic interactive dashboard |
+| [`.streamlit/config.toml`](.streamlit/config.toml) | Native dashboard theme |
+| [`sales_kpi.py`](sales_kpi.py) | Validated, local-only CSV KPI tool |
+| [`benchmarks/benchmark_local.py`](benchmarks/benchmark_local.py) | Synthetic load fixture and independent aggregate oracle |
+| [`tests/`](tests/) | Automated regression tests |
+| [`LOCAL_DATA_GUIDE.md`](LOCAL_DATA_GUIDE.md) | CSV contract, benchmark environment and reproduction |
+| [`project1_powerbi.pbix`](project1_powerbi.pbix) | Original saved report, unchanged |
+| [`REPORT_AUDIT.md`](REPORT_AUDIT.md) · [`tools/inspect_report.py`](tools/inspect_report.py) | Read-only report metadata audit and its extractor |
 
-The audit reads report metadata and was validated against the committed PBIX. It does not evaluate DAX, refresh the source, or inspect individual records. Live Power BI Desktop validation was unavailable.
+## Limitations
 
-**Next improvements:** sort dates chronologically, add date/category slicers, validate the existing sales measure, and add a safely calculated profit-margin measure after confirming the intended numerator and denominator.
+This is a learning portfolio build with AI-assisted maintenance, not a verified production analytics system. Source provenance and rights, actual DAX formulas, Power BI Desktop interactions, transformation logic and refresh behavior are not established by the static metadata audit. Do not treat the public fictional sample or local stress data as actual business records. Real deployment requires a validated source, agreed transaction grain and currency, and relevant access controls.
+
+The next desktop improvements would be chronological date sorting, dedicated category/date slicers, verified formulas and a correctly weighted margin measure after identifying and validating the original source.

@@ -48,12 +48,37 @@ def metrics(frame):
 
 
 st.set_page_config(page_title="Retail Sales & Profit · Demo", page_icon="📈", layout="wide")
-st.title("Retail Sales & Profit")
-st.caption("Interactive Streamlit companion to the Power BI portfolio report • Generated fictional transactions")
+REPO = "https://github.com/AK-1809-TRIGGER/PowerBI-Sales-Dashboard"
+
+with st.container(border=True):
+    st.caption("BUSINESS INTELLIGENCE  /  PORTFOLIO DEMO")
+    st.title("Retail Sales & Profit")
+    st.markdown("Explore category performance, profitability and monthly sales trends in an interactive reporting workspace.")
+    st.caption("Power BI companion • Python • pandas • Streamlit")
+    st.markdown(f"[Source repository]({REPO}) · [Benchmark methodology]({REPO}/blob/main/LOCAL_DATA_GUIDE.md)")
+
 st.warning("Synthetic data only. This is an independent illustration, not the original Superstore-labelled dataset or its report values. All orders, prices and costs are fictional; amounts use demo units.")
+
+with st.container(border=True):
+    st.subheader("Validation & performance")
+    st.caption("Reproducible engineering evidence — distinct from the interactive sample")
+    p1, p2, p3 = st.columns(3, gap="medium")
+    with p1:
+        st.markdown("### 100,000")
+        st.caption("Generated CSV rows · separate local pipeline")
+    with p2:
+        st.markdown("### 1.218 s")
+        st.caption("Median local processing · 3 fresh runs")
+    with p3:
+        st.markdown("### 21,280 KiB")
+        st.caption("Median local process peak RSS · Linux")
+    st.markdown("**26 automated tests passed** · **32,768 filter combinations verified** in a separate calculation audit.")
+    st.caption("The local synthetic benchmark matched an independent integer-cents oracle. Timing excludes file generation; it is not public Streamlit latency or a real client result.")
+    st.markdown(f"[Full methodology, expected totals and reproduction command]({REPO}/blob/main/LOCAL_DATA_GUIDE.md)")
 
 df = make_demo_data()
 st.sidebar.header("Explore the sample")
+st.sidebar.caption("Filter the fictional dataset by category and month. All KPIs and charts respond to the selection.")
 options = sorted(df["Category"].unique().tolist())
 categories = st.sidebar.multiselect("Product category", options, default=options)
 month_options = [f"2025-{month:02}" for month in range(1, 13)]
@@ -61,6 +86,11 @@ months = st.sidebar.multiselect("Order month", month_options, default=month_opti
 df["Month"] = df["Order date"].dt.strftime("%Y-%m")
 filtered = df[df["Category"].isin(categories) & df["Month"].isin(months)].copy()
 
+st.sidebar.divider()
+st.sidebar.caption("DATA & PRIVACY")
+st.sidebar.write("Fixed-seed 2025 sample · 720 fictional transactions. No data uploads or credentials.")
+st.sidebar.markdown(f"[View project files]({REPO})")
+st.header("Performance overview")
 st.caption(f"Showing {len(filtered):,} of {len(df):,} generated transactions.")
 if filtered.empty:
     st.info("No matching fictional transactions. Adjust the filters to continue.")
@@ -68,27 +98,38 @@ if filtered.empty:
 
 kpis = metrics(filtered)
 a, b, c, d = st.columns(4)
-a.metric("Sales (demo units)", f"{kpis['sales']:,.0f}")
-b.metric("Profit (demo units)", f"{kpis['profit']:,.2f}")
-c.metric("Quantity", f"{kpis['quantity']:,}")
-d.metric("Profit margin", f"{kpis['margin']:.2f}%")
+a.metric("Sales (demo units)", f"{kpis['sales']:,.0f}", border=True)
+b.metric("Profit (demo units)", f"{kpis['profit']:,.2f}", border=True)
+c.metric("Quantity", f"{kpis['quantity']:,}", border=True)
+d.metric("Profit margin", f"{kpis['margin']:.2f}%", border=True)
 st.caption("Profit = sales minus generated cost. Profit margin = aggregate profit ÷ aggregate sales.")
-a, b = st.columns(2)
-a.subheader("Sales by category")
-a.bar_chart(filtered.groupby("Category")["Sales"].sum().sort_values(ascending=False))
-b.subheader("Profit by subcategory")
-b.bar_chart(filtered.groupby("Subcategory")["Profit"].sum().sort_values())
-st.subheader("Monthly sales trend")
-trend = filtered.groupby("Month")["Sales"].sum().reindex(sorted(months), fill_value=0)
-trend.index = pd.to_datetime(trend.index, format="%Y-%m")
-st.line_chart(trend, x_label="Month", y_label="Sales (demo units)")
-st.caption("Months appear in chronological order. A selected month with no matching rows is shown as zero.")
-st.subheader("Category performance")
-detail = filtered.groupby("Category")[["Sales", "Profit", "Quantity"]].sum()
-detail["Profit margin (%)"] = (100 * detail["Profit"] / detail["Sales"]).round(2)
-st.dataframe(detail.round(2), width="stretch")
-st.download_button("Download category summary (CSV)", detail.round(2).to_csv().encode("utf-8"),
-                   file_name="synthetic_category_summary.csv", mime="text/csv")
+st.header("Portfolio analytics")
+a, b = st.columns(2, gap="medium")
+with a.container(border=True):
+    st.subheader("Sales by category")
+    st.caption("Compare aggregate sales across product categories.")
+    st.bar_chart(filtered.groupby("Category")["Sales"].sum().sort_values(ascending=False),
+                 color="#087F77")
+with b.container(border=True):
+    st.subheader("Profit by subcategory")
+    st.caption("Identify products contributing to aggregate profit or loss.")
+    st.bar_chart(filtered.groupby("Subcategory")["Profit"].sum().sort_values(),
+                 color="#365E83")
+with st.container(border=True):
+    st.subheader("Monthly sales trend")
+    trend = filtered.groupby("Month")["Sales"].sum().reindex(sorted(months), fill_value=0)
+    trend.index = pd.to_datetime(trend.index, format="%Y-%m")
+    st.line_chart(trend, x_label="Month", y_label="Sales (demo units)", color="#087F77")
+    st.caption("Months appear in chronological order. A selected month with no matching rows is shown as zero.")
+with st.container(border=True):
+    st.subheader("Category performance")
+    st.caption("Inspect the aggregated KPIs and export the current selection.")
+    detail = filtered.groupby("Category")[["Sales", "Profit", "Quantity"]].sum()
+    detail["Profit margin (%)"] = (100 * detail["Profit"] / detail["Sales"]).round(2)
+    st.dataframe(detail.round(2), width="stretch")
+    st.download_button("Download category summary (CSV)", detail.round(2).to_csv().encode("utf-8"),
+                       file_name="synthetic_category_summary.csv", mime="text/csv",
+                       type="primary")
 
 with st.expander("About this companion"):
     st.write("The original Power BI report displays sales, profit and quantity KPIs, sales by category and order date, and profit by subcategory. Its original source dataset and currency are not separately available. This page uses a fresh, deterministic fictional sample to demonstrate the same reporting patterns.")
