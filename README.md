@@ -22,7 +22,7 @@ A retail reporting portfolio project that turns transactions into an interactive
 
 **Inspect the artifacts:** [Power BI PBIX file](project1_powerbi.pbix) · [Metadata audit](REPORT_AUDIT.md) · [Streamlit source](streamlit_app.py) · [Local KPI validation tool](sales_kpi.py)
 
-The original PBIX is unchanged. The synthetic companion addresses the reporting patterns separately, not by repairing or refreshing the original report. This is a learning build with AI-assisted maintenance; no real company deployment or savings are claimed.
+The companion demonstrates these improvements without modifying or refreshing the original PBIX. The example is fictional and does not measure real company savings.
 
 ## What the dashboard demonstrates
 
@@ -125,6 +125,6 @@ python tools/inspect_report.py project1_powerbi.pbix
 
 ## Limitations
 
-This is a learning portfolio build with AI-assisted maintenance, not a verified production analytics system. Source provenance and rights, actual DAX formulas, Power BI Desktop interactions, transformation logic and refresh behavior are not established by the static metadata audit. Do not treat the public fictional sample or local stress data as actual business records. Real deployment requires a validated source, agreed transaction grain and currency, and relevant access controls.
+This portfolio project includes AI-assisted maintenance. The PBIX metadata audit does not verify source rights, DAX formulas, transformations, Desktop interactions or refresh behavior. The demo and benchmark use fictional data. Before using real records, validate the source, agree on transaction grain and currency, and establish access controls.
 
 The next desktop improvements would be chronological date sorting, dedicated category/date slicers, verified formulas and a correctly weighted margin measure after identifying and validating the original source.
