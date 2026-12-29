@@ -67,6 +67,11 @@ class DashboardOracleTests(unittest.TestCase):
         self.select(months=list(reversed(ALL_MONTHS)))
         self.expect(720, BASE)
 
+    def test_summary_download_available_only_with_matches(self):
+        self.assertEqual([e.label for e in self.app.get("download_button")], ["Download category summary (CSV)"])
+        self.select(cats=[])
+        self.assertEqual(len(self.app.get("download_button")), 0)
+
     def test_repeat_fresh_session(self):
         first = tuple(m.value for m in self.app.metric)
         second = AppTest.from_file(str(APP)).run(timeout=30)

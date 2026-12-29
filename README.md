@@ -8,6 +8,8 @@ An interactive, single-page reporting portfolio project using a Superstore-label
 
 [Open the Power BI report](project1_powerbi.pbix) · [Reproducible report audit](REPORT_AUDIT.md)
 
+**[Local CSV KPI pipeline and benchmark](LOCAL_DATA_GUIDE.md)** · Validate authorized local retail records and create cents-accurate aggregate reports without uploading source data.
+
 ## Interactive Streamlit learning demo
 
 A separate Streamlit companion demonstrates sales, profit, margin, filtered category summaries and chronological date charts on **720 fictional generated transactions**. It is not the original Superstore-labelled report or its measured values. No records from the PBIX are used.

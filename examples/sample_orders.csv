@@ -1,0 +1,4 @@
+order_id,order_date,category,subcategory,quantity,sales,cost
+A,2025-12-31,Technology,Accessories,2,10.10,7.00
+B,2025-01-01,Office Supplies,Paper,1,30.00,33.00
+C,2025-01-10,Technology,Accessories,3,0,1.00

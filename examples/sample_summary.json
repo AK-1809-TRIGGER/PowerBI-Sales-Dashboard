@@ -1,0 +1,68 @@
+{
+  "totals": {
+    "rows": 3,
+    "quantity": 6,
+    "sales_cents": 4010,
+    "cost_cents": 4100,
+    "profit_cents": -90,
+    "profit_margin_pct": "-2.24"
+  },
+  "by_category": {
+    "Office Supplies": {
+      "rows": 1,
+      "quantity": 1,
+      "sales_cents": 3000,
+      "cost_cents": 3300,
+      "profit_cents": -300,
+      "profit_margin_pct": "-10.00"
+    },
+    "Technology": {
+      "rows": 2,
+      "quantity": 5,
+      "sales_cents": 1010,
+      "cost_cents": 800,
+      "profit_cents": 210,
+      "profit_margin_pct": "20.79"
+    }
+  },
+  "by_month": {
+    "2025-01": {
+      "rows": 2,
+      "quantity": 4,
+      "sales_cents": 3000,
+      "cost_cents": 3400,
+      "profit_cents": -400,
+      "profit_margin_pct": "-13.33"
+    },
+    "2025-12": {
+      "rows": 1,
+      "quantity": 2,
+      "sales_cents": 1010,
+      "cost_cents": 700,
+      "profit_cents": 310,
+      "profit_margin_pct": "30.69"
+    }
+  },
+  "by_subcategory": [
+    {
+      "category": "Office Supplies",
+      "subcategory": "Paper",
+      "rows": 1,
+      "quantity": 1,
+      "sales_cents": 3000,
+      "cost_cents": 3300,
+      "profit_cents": -300,
+      "profit_margin_pct": "-10.00"
+    },
+    {
+      "category": "Technology",
+      "subcategory": "Accessories",
+      "rows": 2,
+      "quantity": 5,
+      "sales_cents": 1010,
+      "cost_cents": 800,
+      "profit_cents": 210,
+      "profit_margin_pct": "20.79"
+    }
+  ]
+}
